@@ -1,0 +1,30 @@
+# Offline demo: `python -m finder.run --demo`. Reads the fake pages in tests/fixtures/.
+defaults:
+  delay_seconds: 0
+
+sources:
+  - name: demo_gallery_html
+    enabled: true
+    kind: html
+    url: file://tests/fixtures/calls.html
+    item_selector: "article.call"
+    title_selector: "h2"
+    detail: true
+    detail_text_selector: "main"
+    organization: Example Gallery
+    country: CA
+    region: ON
+    city: Hamilton
+    default_tz: America/Toronto
+    default_currency: CAD
+
+  - name: demo_residency_rss
+    enabled: true
+    kind: rss
+    url: file://tests/fixtures/feed.xml
+    organization: Atelier Example
+    country: PT
+    city: Lisbon
+    default_tz: Europe/Lisbon
+    default_currency: EUR
+    keywords: [residency, call]

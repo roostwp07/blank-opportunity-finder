@@ -1,0 +1,86 @@
+# One entry per source. Each source = one organization + one location.
+#
+# BEFORE enabling any source:
+#   1. read its terms of service
+#   2. read https://<site>/robots.txt (the scraper also enforces this at runtime)
+#   3. prefer an RSS feed / API / newsletter over HTML if one exists
+#   4. open the page, inspect the HTML, and fill in the selectors
+# The entries below are TEMPLATES (enabled: false). They have NOT been verified
+# against the real sites; check each one in the week 1-2 source audit.
+
+defaults:
+  delay_seconds: 3          # minimum gap between requests to the same domain
+
+sources:
+  - name: akimbo_calls
+    enabled: true
+    kind: html
+    url: https://akimbo.ca/listings/?fwp_listing_type=calls
+    item_selector: "div.card"
+    title_selector: "h3.card-title"
+    link_selector: "h3.card-title a"
+    organization: Akimbo
+    country: CA
+    region: ON
+    default_tz: America/Toronto
+    default_currency: CAD
+    trusted: false
+
+  - name: akimbo_jobs
+    enabled: true
+    kind: html
+    url: https://akimbo.ca/listings/?fwp_listing_type=jobs
+    item_selector: "div.card"
+    title_selector: "h3.card-title"
+    link_selector: "h3.card-title a"
+    organization: Akimbo
+    country: CA
+    region: ON
+    default_tz: America/Toronto
+    default_currency: CAD
+    type: job
+    trusted: false
+
+  # ---- RSS template ------------------------------------------------------
+  - name: example_gallery_rss
+    enabled: false
+    kind: rss
+    url: https://example.org/calls/feed.xml
+    organization: Example Gallery
+    country: CA
+    region: ON
+    city: Hamilton
+    default_tz: America/Toronto
+    default_currency: CAD
+    trusted: false           # true = auto-publish clean listings, skip the review queue
+    keywords: [call, residency, grant, open call, deadline]   # optional filter
+
+  # ---- HTML template (list page + detail pages) --------------------------
+  - name: example_artist_run_centre
+    enabled: false
+    kind: html
+    url: https://example.org/open-calls
+    item_selector: "article.call"      # one element per listing on the list page
+    title_selector: "h2"
+    link_selector: "a[href]"
+    detail: true                       # also fetch each listing's own page (deadline/fee are usually there)
+    detail_text_selector: "main"
+    organization: Example Artist-Run Centre
+    country: CA
+    region: ON
+    city: Toronto
+    default_tz: America/Toronto
+    default_currency: CAD
+    trusted: false
+
+  # ---- International example --------------------------------------------
+  # - name: example_residency_pt
+  #   enabled: false
+  #   kind: rss
+  #   url: https://example.pt/feed
+  #   organization: Example Residency
+  #   country: PT
+  #   city: Lisbon
+  #   default_tz: Europe/Lisbon
+  #   default_currency: EUR
+  #   type: residency          # force the type when the whole source is one kind
